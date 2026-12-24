@@ -3,6 +3,7 @@ using SkSampleDataAccessLayer.DataAccess.Entities;
 
 namespace SkSampleDataAccessLayer.DataAccess
 {
+    [DbConfigurationType(typeof(SkAppDbConfiguration))]
     public class SkAppContext : DbContext
     {
         public SkAppContext(string connectName) : base(connectName)
@@ -16,7 +17,14 @@ namespace SkSampleDataAccessLayer.DataAccess
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {
             //modelBuilder.Conventions.Remove<PluralizingTableNameConvention>();
+        }
+    }
 
+    public class SkAppDbConfiguration : DbConfiguration
+    {
+        public SkAppDbConfiguration()
+        {
+            SetProviderServices("System.Data.SqlClient", System.Data.Entity.SqlServer.SqlProviderServices.Instance);
         }
     }
 }

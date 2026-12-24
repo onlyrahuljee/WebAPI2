@@ -1,10 +1,8 @@
-﻿using NUnit.Framework;
+﻿using Microsoft.Extensions.Configuration;
+using NUnit.Framework;
 using System;
 using System.Collections.Generic;
-using System.Configuration;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using SkSampleDataAccessLayer.DataAccess;
 using SkSampleDataAccessLayer.DataAccess.Interfaces;
 using SkSampleDataAccessLayer.DataAccess.Repositories;
@@ -15,10 +13,23 @@ namespace SkSampleApplicationTests.IntegrationTests
     {
         private IDepartmentRepository _departmentRepository;
 
+        private static string ConnectionString
+        {
+            get
+            {
+                var configuration = new ConfigurationBuilder()
+                    .SetBasePath(AppContext.BaseDirectory)
+                    .AddJsonFile("appsettings.json", optional: false, reloadOnChange: false)
+                    .Build();
+
+                return configuration.GetConnectionString("SampleAppConnection");
+            }
+        }
+
         [SetUp]
         public void Initialize()
         {
-            var context = new SkAppContext(ConfigurationManager.ConnectionStrings["SampleAppConnection"].ConnectionString);
+            var context = new SkAppContext(ConnectionString);
             _departmentRepository = new DepartmentRepository(context);
 
         }

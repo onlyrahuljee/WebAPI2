@@ -1,16 +1,14 @@
-﻿using SkSampleContractsLayer.Contracts.Interfaces;
-using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
-using System.Web;
-using System.Web.Http;
+using Microsoft.AspNetCore.Mvc;
+using SkSampleContractsLayer.Contracts.Interfaces;
 using SkWebApiLayer.Controllers.Filters;
-using SkSampleDataAccessLayer.Implementations;
 
 namespace SkWebApiLayer.Controllers
 {
+    [ApiController]
     [Route("api/employee/")]
-    public class EmployeeController : ApiController
+    public class EmployeeController : ControllerBase
     {
         public readonly ISkAppService SkAppservice;
 
@@ -18,9 +16,9 @@ namespace SkWebApiLayer.Controllers
         {
             SkAppservice = skAppService;
         }
-        
+
         [HttpGet]
-        public IHttpActionResult GetEmployeeDataByName([FromUri] PagingModel pagingModel, string name)
+        public IActionResult GetEmployeeDataByName([FromQuery] PagingModel pagingModel, string name)
         {
             if (!ModelState.IsValid)
             {
@@ -36,24 +34,5 @@ namespace SkWebApiLayer.Controllers
 
             return Ok(empData);
         }
-
-        //[Route("api/Employee/{id:int}")]
-        //[HttpGet]
-        //public IHttpActionResult GetEmployeeDataById([FromUri] PagingModel pagingModel, int id)
-        //{
-        //    if (!ModelState.IsValid)
-        //    {
-        //        return BadRequest("Please check the parameters");
-        //    }
-
-        //    var empData = SkAppservice.GetPagedEmployeeDataById(id, pagingModel.PageSize, pagingModel.PageNo).ToList();
-
-        //    if (!empData.Any())
-        //    {
-        //        return NotFound();
-        //    }
-
-        //    return Ok(empData);
-        //}
     }
 }
