@@ -2,15 +2,14 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web;
-using System.Web.Http;
+using Microsoft.AspNetCore.Mvc;
 using SkWebApiLayer.Controllers.Filters;
 using SkSampleDataAccessLayer.Implementations;
 
 namespace SkWebApiLayer.Controllers
 {
     [Route("api/employee/")]
-    public class EmployeeController : ApiController
+    public class EmployeeController : ControllerBase
     {
         public readonly ISkAppService SkAppservice;
 
@@ -20,7 +19,7 @@ namespace SkWebApiLayer.Controllers
         }
         
         [HttpGet]
-        public IHttpActionResult GetEmployeeDataByName([FromUri] PagingModel pagingModel, string name)
+        public IActionResult GetEmployeeDataByName([FromQuery] PagingModel pagingModel, string name)
         {
             if (!ModelState.IsValid)
             {

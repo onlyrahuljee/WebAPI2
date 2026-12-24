@@ -1,22 +1,19 @@
-﻿using System;
-using System.Configuration;
 using Autofac;
-using SkSampleContractsLayer.Contracts.Interfaces;
 using SkSampleDataAccessLayer.DataAccess;
-using SkSampleDataAccessLayer.DataAccess.Interfaces;
 using SkSampleDataAccessLayer.DataAccess.Repositories;
+using SkSampleDataAccessLayer.DataAccess.Interfaces;
 using SkSampleDataAccessLayer.Implementations;
 
 namespace SkWebApiLayer
 {
     public static class SetupRegistration
     {
-        internal static void Bootstrap(ContainerBuilder containerBuilder)
+        internal static void Bootstrap(ContainerBuilder containerBuilder, string connectionString)
         {
             containerBuilder.RegisterType<SkAppContext>()
-                .InstancePerRequest()
+                .InstancePerLifetimeScope()
                 .UsingConstructor(typeof(string))
-                .WithParameter("connectName", ConfigurationManager.ConnectionStrings["SampleAppConnection"].ConnectionString);
+                .WithParameter("connectName", connectionString);
 
             containerBuilder.RegisterGeneric(typeof(BaseRepository<,>))
                 .As(typeof(IRepository<>))
@@ -24,17 +21,17 @@ namespace SkWebApiLayer
 
             containerBuilder.RegisterType<DepartmentRepository>()
                 .AsImplementedInterfaces()
-                .InstancePerRequest()
+                .InstancePerLifetimeScope()
                 .PropertiesAutowired();
 
             containerBuilder.RegisterType<EmployeeRepository>()
                 .AsImplementedInterfaces()
-                .InstancePerRequest()
+                .InstancePerLifetimeScope()
                 .PropertiesAutowired();
 
             containerBuilder.RegisterType<SkAppService>()
                 .AsImplementedInterfaces()
-                .InstancePerRequest();
+                .InstancePerLifetimeScope();
         }
     }
 }
